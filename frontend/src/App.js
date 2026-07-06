@@ -22,7 +22,7 @@ const STAGES = {
 export default function App() {
   const [stage, setStage] = useState(STAGES.START);
   const [questions, setQuestions] = useState([]);
-  const [player, setPlayer] = useState({ name: "", team: "" });
+  const [player, setPlayer] = useState({ name: "", team: "", designation: "", location: "" });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -33,8 +33,8 @@ export default function App() {
       .catch(() => toast.error("Could not load questions. Try refreshing."));
   }, []);
 
-  const handleStart = ({ name, team }) => {
-    setPlayer({ name, team });
+  const handleStart = ({ name, team, designation, location }) => {
+    setPlayer({ name, team, designation, location });
     setStage(STAGES.QUIZ);
   };
 
@@ -45,6 +45,8 @@ export default function App() {
         session_id: sessionId,
         name: player.name,
         team: player.team,
+        designation: player.designation,
+        location: player.location,
         oneliner: "",
       });
       setResult(res.data);
@@ -59,7 +61,7 @@ export default function App() {
   const handleShowLeaderboard = () => setStage(STAGES.LEADERBOARD);
   const handlePlayAgain = () => {
     setResult(null);
-    setPlayer({ name: "", team: "" });
+    setPlayer({ name: "", team: "", designation: "", location: "" });
     setStage(STAGES.START);
   };
 

@@ -59,6 +59,8 @@ class FinishPayload(BaseModel):
     session_id: str
     name: str = Field(min_length=1, max_length=80)
     team: str
+    designation: str = Field(default="", max_length=80)
+    location: str = Field(default="", max_length=80)
     oneliner: Optional[str] = Field(default="", max_length=280)
 
 
@@ -136,6 +138,8 @@ async def finish_quiz(payload: FinishPayload):
         "_id": str(uuid.uuid4()),
         "name": name,
         "team": payload.team,
+        "designation": (payload.designation or "").strip(),
+        "location": (payload.location or "").strip(),
         "score": score,
         "correct": correct_count,
         "oneliner": (payload.oneliner or "").strip(),
@@ -151,6 +155,8 @@ async def finish_quiz(payload: FinishPayload):
         asyncio.create_task(_mirror_to_sheets({
             "name": name,
             "team": payload.team,
+            "designation": doc["designation"],
+            "location": doc["location"],
             "score": score,
             "correct": correct_count,
             "oneliner": doc["oneliner"],
