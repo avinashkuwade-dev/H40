@@ -15,6 +15,7 @@ Max score: 12 * 10 + 1 * 15 = 135
 QUESTIONS = [
     {
         "id": 1,
+        "timer": 30,
         "type": "poll",
         "points": 0,
         "text": "Be honest — how well do you know the H40 family?",
@@ -29,6 +30,7 @@ QUESTIONS = [
     },
     {
         "id": 2,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "The H40 name has been trusted on job sites for over...",
@@ -38,6 +40,7 @@ QUESTIONS = [
     },
     {
         "id": 3,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "One member of the H40 family is the daredevil — it can bond tiles directly onto wood, metal, even PVC. Which one?",
@@ -47,6 +50,7 @@ QUESTIONS = [
     },
     {
         "id": 4,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "What's the signature innovation behind the entire H40 range?",
@@ -61,6 +65,7 @@ QUESTIONS = [
     },
     {
         "id": 5,
+        "timer": 45,
         "type": "single",
         "points": 10,
         "text": "A tiler claims: \"With H40, I can start laying wall tiles from the TOP of the wall and work downwards.\" Your verdict?",
@@ -75,6 +80,7 @@ QUESTIONS = [
     },
     {
         "id": 6,
+        "timer": 45,
         "type": "single",
         "points": 10,
         "text": '"Architects call me for large slabs and façades. I\'m the most FLEXIBLE cement-based member of the family." Who am I?',
@@ -89,6 +95,7 @@ QUESTIONS = [
     },
     {
         "id": 7,
+        "timer": 45,
         "type": "multi",
         "points": 10,
         "text": "Where can the H40 family confidently show up for work? Select ALL that apply.",
@@ -103,6 +110,7 @@ QUESTIONS = [
     },
     {
         "id": 8,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "H40 Extreme gives the tiler ≈90 minutes of open time — roughly a full movie's runtime. How much do regular cementitious adhesives typically give?",
@@ -117,6 +125,7 @@ QUESTIONS = [
     },
     {
         "id": 9,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "H40 comes in three variants. Which is the correct line-up?",
@@ -131,6 +140,7 @@ QUESTIONS = [
     },
     {
         "id": 10,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "Kerakoll holds a rare sustainability credential for a construction chemicals company. Which one?",
@@ -145,6 +155,7 @@ QUESTIONS = [
     },
     {
         "id": 11,
+        "timer": 45,
         "type": "single",
         "points": 10,
         "text": 'Client calls: "Pool tiling with H40 Gel finished 3 days ago — pool party this weekend?" What do you tell them?',
@@ -159,6 +170,7 @@ QUESTIONS = [
     },
     {
         "id": 12,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "H40 Extreme's packaging has a sustainability story. What is it?",
@@ -173,6 +185,7 @@ QUESTIONS = [
     },
     {
         "id": 13,
+        "timer": 30,
         "type": "single",
         "points": 10,
         "text": "What's the LARGEST slab format the H40 range officially handles?",
@@ -187,6 +200,7 @@ QUESTIONS = [
     },
     {
         "id": 14,
+        "timer": 30,
         "type": "rapid",
         "points": 15,
         "text": "⚡ RAPID-FIRE (15 pts): Kerakoll's lab stresses H40 samples with heat, water, freezing and mechanical loads — all simultaneously, beyond standard limits. This methodology is called:",
@@ -201,6 +215,7 @@ QUESTIONS = [
     },
     {
         "id": 15,
+        "timer": 30,
         "type": "poll",
         "points": 0,
         "text": "Which competitor name do you hear most on your sites/calls?",
@@ -220,6 +235,7 @@ def public_questions():
                 "id": q["id"],
                 "type": q["type"],
                 "points": q["points"],
+                "timer": q.get("timer", 30),
                 "text": q["text"],
                 "options": q["options"],
             }

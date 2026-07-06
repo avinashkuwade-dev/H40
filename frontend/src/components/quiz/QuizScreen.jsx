@@ -14,7 +14,7 @@ import { toast } from "sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
-const PER_Q_SECONDS = 30;
+const DEFAULT_SECONDS = 30;
 
 export default function QuizScreen({ questions, player, loading, onFinish }) {
   const [sessionId, setSessionId] = useState(null);
@@ -30,6 +30,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
 
   const total = questions.length;
   const q = questions[idx];
+  const perQSeconds = q?.timer || DEFAULT_SECONDS;
 
   // Start session once
   useEffect(() => {
@@ -139,7 +140,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
     );
   }
 
-  const timerPct = (timeLeft / PER_Q_SECONDS) * 100;
+  const timerPct = (timeLeft / perQSeconds) * 100;
   const urgent = timeLeft <= 5 && !submittedThisQ;
   const isPoll = q.type === "poll";
   const isCorrect = feedback?.correct === true;
