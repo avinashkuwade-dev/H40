@@ -56,7 +56,7 @@ export default function App() {
       // (separate from backend mirror; browser can't read the response with no-cors)
       try {
         fetch(
-          "https://script.google.com/macros/s/AKfycbwhXvgLTwemuBCeL5sNJ_CT4E62Bzf7lRu2ElO3v0rt8YYMYKNkTPgNrT9B2sWi55S0/exec",
+          "https://script.google.com/macros/s/AKfycbyOQSlduPRTqkErwEfVaWzs8RvLKVbHqufO6Lts4P-aW0Cn2eOq_4QQH3bqMBLE6Sqc/exec",
           {
             method: "POST",
             mode: "no-cors",
