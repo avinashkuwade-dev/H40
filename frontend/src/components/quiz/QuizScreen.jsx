@@ -22,7 +22,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
   const [selection, setSelection] = useState(null);
   const [submittedThisQ, setSubmittedThisQ] = useState(false);
   const [feedback, setFeedback] = useState(null); // { correct, correct_answer, explanation, points_awarded }
-  const [timeLeft, setTimeLeft] = useState(PER_Q_SECONDS);
+  const [timeLeft, setTimeLeft] = useState(DEFAULT_SECONDS);
   const [submitting, setSubmitting] = useState(false);
   const timerRef = useRef(null);
   const selectionRef = useRef(null);
@@ -58,7 +58,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
     setSubmittedThisQ(false);
     setFeedback(null);
     setSelection(q.type === "multi" ? [] : null);
-    setTimeLeft(PER_Q_SECONDS);
+    setTimeLeft(perQSeconds);
 
     clearTimer();
     timerRef.current = setInterval(() => {
