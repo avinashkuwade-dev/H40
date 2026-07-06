@@ -96,6 +96,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
 
   const canSubmit = useMemo(() => {
     if (submittedThisQ) return false;
+    if (q?.type === "text") return true;
     if (q?.type === "multi") return Array.isArray(selection) && selection.length > 0;
     return selection !== null && selection !== undefined;
   }, [q, selection, submittedThisQ]);
@@ -106,13 +107,22 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
     clearTimer();
     setSubmittedThisQ(true);
     setSubmitting(true);
+
+    // Q15 (text input): competitor state already holds the typed value;
+    // skip the /quiz/answer call and just show a friendly acknowledgement.
+    if (q.type === "text") {
+      setFeedback({
+        correct: null,
+        explanation: "Thanks — this field intel is gold for the team. 🕵️",
+        points_awarded: 0,
+      });
+      setSubmitting(false);
+      return;
+    }
+
     const answerToSend = auto
       ? selectionRef.current ?? (q.type === "multi" ? [] : null)
       : selection;
-    // Track Q15 competitor selection explicitly
-    if (q.id === 15 && typeof answerToSend === "number" && q.options[answerToSend]) {
-      setCompetitor(q.options[answerToSend]);
-    }
     try {
       const res = await axios.post(`${API}/quiz/answer`, {
         session_id: sessionId,
@@ -147,7 +157,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
 
   const timerPct = (timeLeft / perQSeconds) * 100;
   const urgent = timeLeft <= 5 && !submittedThisQ;
-  const isPoll = q.type === "poll";
+  const isPoll = q.type === "poll" || q.type === "text";
   const isCorrect = feedback?.correct === true;
   const isWrong = feedback?.correct === false;
   const correctIdx = feedback?.correct_answer;
@@ -206,6 +216,11 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
               {q.points} pts
             </span>
           )}
+          {q.type === "text" && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-blue-600 bg-blue-50 rounded-full px-3 py-1">
+              <MessageCircleQuestion className="w-3.5 h-3.5" /> Field intel · 0 pts (optional)
+            </span>
+          )}
           {q.type === "rapid" && (
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white bg-[#6B2C5F] rounded-full px-3 py-1">
               <Zap className="w-3.5 h-3.5" /> Rapid-fire · {q.points} pts
@@ -221,7 +236,19 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
         </h2>
 
         <div className="mt-6 space-y-3">
-          {q.options.map((opt, i) => {
+          {q.type === "text" ? (
+            <input
+              data-testid="competitor-input"
+              type="text"
+              value={competitor}
+              onChange={(e) => setCompetitor(e.target.value)}
+              disabled={submittedThisQ}
+              placeholder="e.g. Weber, ROFF, MYK Laticrete, Ardex Endura, Mapei..."
+              maxLength={80}
+              className="w-full h-14 px-4 rounded-xl border-2 border-gray-200 focus:border-[#6B2C5F] bg-gray-50 focus:bg-white text-base md:text-lg font-semibold outline-none"
+            />
+          ) : (
+            q.options.map((opt, i) => {
             const selected =
               q.type === "multi"
                 ? Array.isArray(selection) && selection.includes(i)
@@ -297,7 +324,8 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
                 )}
               </button>
             );
-          })}
+          })
+          )}
         </div>
 
         {submittedThisQ && feedback && (

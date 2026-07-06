@@ -215,11 +215,11 @@ QUESTIONS = [
     },
     {
         "id": 15,
-        "timer": 30,
-        "type": "poll",
+        "timer": 45,
+        "type": "text",
         "points": 0,
-        "text": "Which competitor name do you hear most on your sites/calls?",
-        "options": ["ROFF", "MYK Laticrete", "Weber", "Ardex Endura", "Mapie"],
+        "text": "Which competitor name do you hear most on your sites/calls? (Type any name — optional)",
+        "options": [],
         "correct": None,
         "explanation": "Thanks — this field intel is gold for the team. 🕵️",
     },
@@ -259,7 +259,7 @@ def grade(answers):
         is_correct = None
         awarded = 0
 
-        if q["type"] == "poll":
+        if q["type"] == "poll" or q["type"] == "text":
             is_correct = None  # ungraded
         elif q["type"] == "multi":
             expected = set(q["correct"] or [])
