@@ -112,8 +112,8 @@ QUESTIONS = [
             "45–60 minutes",
             "Same, about 90 minutes",
         ],
-        "correct": 0,
-        "explanation": "Most cementitious adhesives give just ~10–15 minutes before a skin forms. Extreme's 90 minutes is a massive leap — while others rush the tiler, Extreme lets them finish the whole movie. 🎬",
+        "correct": 1,
+        "explanation": "Most cementitious adhesives give ~20–35 minutes before a skin forms. Extreme's 90 minutes is nearly 3x that — while others rush the tiler, Extreme lets them finish the whole movie. 🎬",
     },
     {
         "id": 9,
