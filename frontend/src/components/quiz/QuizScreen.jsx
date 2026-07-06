@@ -28,6 +28,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
   const selectionRef = useRef(null);
   const submittedRef = useRef(false);
 
+  const [competitor, setCompetitor] = useState("");
   const total = questions.length;
   const q = questions[idx];
   const perQSeconds = q?.timer || DEFAULT_SECONDS;
@@ -108,6 +109,10 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
     const answerToSend = auto
       ? selectionRef.current ?? (q.type === "multi" ? [] : null)
       : selection;
+    // Track Q15 competitor selection explicitly
+    if (q.id === 15 && typeof answerToSend === "number" && q.options[answerToSend]) {
+      setCompetitor(q.options[answerToSend]);
+    }
     try {
       const res = await axios.post(`${API}/quiz/answer`, {
         session_id: sessionId,
@@ -128,7 +133,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
       setIdx((i) => i + 1);
       return;
     }
-    await onFinish({ sessionId });
+    await onFinish({ sessionId, competitor });
   };
 
   if (!q || !sessionId) {

@@ -61,6 +61,7 @@ class FinishPayload(BaseModel):
     team: str
     designation: str = Field(default="", max_length=80)
     location: str = Field(default="", max_length=80)
+    competitor: str = Field(default="", max_length=80)
     oneliner: Optional[str] = Field(default="", max_length=280)
 
 
@@ -134,11 +135,12 @@ async def finish_quiz(payload: FinishPayload):
     score, correct_count, feedback = grade(answers)
 
     # Capture Q15 competitor poll answer as text (for a dedicated Sheet column)
-    competitor = ""
-    q15 = QUESTIONS_BY_ID.get(15)
-    q15_ans = session_answers.get(15)
-    if q15 and isinstance(q15_ans, int) and 0 <= q15_ans < len(q15["options"]):
-        competitor = q15["options"][q15_ans]
+    competitor = (payload.competitor or "").strip()
+    if not competitor:
+        q15 = QUESTIONS_BY_ID.get(15)
+        q15_ans = session_answers.get(15)
+        if q15 and isinstance(q15_ans, int) and 0 <= q15_ans < len(q15["options"]):
+            competitor = q15["options"][q15_ans]
 
     now = datetime.now(timezone.utc)
     doc = {

@@ -38,7 +38,7 @@ export default function App() {
     setStage(STAGES.QUIZ);
   };
 
-  const handleFinish = async ({ sessionId }) => {
+  const handleFinish = async ({ sessionId, competitor }) => {
     setLoading(true);
     try {
       const res = await axios.post(`${API}/quiz/finish`, {
@@ -47,6 +47,7 @@ export default function App() {
         team: player.team,
         designation: player.designation,
         location: player.location,
+        competitor: competitor || "",
         oneliner: "",
       });
       setResult(res.data);
