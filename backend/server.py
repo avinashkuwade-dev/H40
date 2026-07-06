@@ -154,12 +154,15 @@ async def finish_quiz(payload: FinishPayload):
     if SHEETS_WEBHOOK_URL:
         asyncio.create_task(_mirror_to_sheets({
             "name": name,
+            "fullName": name,
             "team": payload.team,
+            "department": payload.team,
             "designation": doc["designation"],
             "location": doc["location"],
             "score": score,
             "correct": correct_count,
             "oneliner": doc["oneliner"],
+            "oneLiner": doc["oneliner"],
             "timestamp": doc["timestamp"],
         }))
 
@@ -190,10 +193,15 @@ async def save_pitch(payload: PitchPayload):
     if SHEETS_WEBHOOK_URL:
         asyncio.create_task(_mirror_to_sheets({
             "name": result["name"],
+            "fullName": result["name"],
             "team": result["team"],
+            "department": result["team"],
+            "designation": result.get("designation", ""),
+            "location": result.get("location", ""),
             "score": result["score"],
             "correct": result["correct"],
             "oneliner": oneliner,
+            "oneLiner": oneliner,
             "timestamp": result["timestamp"],
             "pitch_update": True,
         }))
