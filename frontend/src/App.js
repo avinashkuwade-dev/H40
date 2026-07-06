@@ -51,6 +51,32 @@ export default function App() {
         oneliner: "",
       });
       setResult(res.data);
+
+      // Fire-and-forget direct mirror to Google Apps Script Web App
+      // (separate from backend mirror; browser can't read the response with no-cors)
+      try {
+        fetch(
+          "https://script.google.com/macros/s/AKfycbwhXvgLTwemuBCeL5sNJ_CT4E62Bzf7lRu2ElO3v0rt8YYMYKNkTPgNrT9B2sWi55S0/exec",
+          {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fullName: player.name,
+              designation: player.designation,
+              department: player.team,
+              location: player.location,
+              score: res.data.score,
+              correct: res.data.correct,
+              competitor: competitor || "",
+              oneLiner: "",
+            }),
+          }
+        ).catch(() => {});
+      } catch {
+        // silent — do not block the UI
+      }
+
       setStage(STAGES.FINAL);
     } catch (e) {
       toast.error("Could not submit your quiz. Please try again.");
