@@ -1,0 +1,110 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 6 (Vibrant Play) combined with Light Theme to support the #6B2C5F core brand color.",
+  "colors": {
+    "primary": "#6B2C5F",
+    "primary_hover": "#8A397A",
+    "background": "#FFFFFF",
+    "surface": "#FDFBFD",
+    "surface_glass": "rgba(255,255,255,0.8)",
+    "text_main": "#1A151A",
+    "text_muted": "#665C66",
+    "accent_timer": "#FFD700",
+    "accent_timer_urgent": "#EF4444",
+    "correct_state": "#10B981",
+    "correct_state_bg": "#D1FAE5",
+    "wrong_state": "#EF4444",
+    "wrong_state_bg": "#FEE2E2",
+    "poll_state": "#3B82F6",
+    "poll_state_bg": "#DBEAFE"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Nunito",
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "semibold": 600,
+      "bold": 700,
+      "black": 900
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base md:text-lg leading-relaxed font-regular",
+      "small": "text-sm uppercase tracking-[0.2em] font-bold"
+    }
+  },
+  "layout_and_spacing": {
+    "container_max_width": "max-w-2xl mx-auto",
+    "generous_padding": "p-6 md:p-8 lg:p-12",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6",
+    "border_radius": "rounded-2xl md:rounded-3xl",
+    "shadows": {
+      "card_ambient": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "button_lift": "shadow-[0_4px_14px_0_rgb(107,44,95,0.39)]",
+      "neumorphic_inner": "shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)]"
+    }
+  },
+  "components": {
+    "start_screen": {
+      "wrapper": "Min-h-screen flex items-center justify-center bg-gray-50",
+      "card": "Glassmorphism bento box over a subtle animated background, p-8 md:p-12 rounded-3xl border border-gray-100 shadow-xl w-full",
+      "inputs": "Shadcn UI Input and Select, heavily styled: h-14 rounded-xl border-2 border-gray-200 focus:border-[#6B2C5F] bg-gray-50 focus:bg-white text-lg transition-colors",
+      "button": "Chunky 3D-like button, w-full h-16 bg-[#6B2C5F] text-white text-xl font-bold rounded-xl hover:-translate-y-1 transition-transform shadow-[0_6px_0_#4A1E42] hover:shadow-[0_4px_0_#4A1E42] active:shadow-none active:translate-y-1"
+    },
+    "quiz_screen": {
+      "header_bar": "Sticky top-0 z-50 bg-white/90 backdrop-blur-md pb-4 pt-6 px-4 md:px-0 flex flex-col gap-3",
+      "timer_bar": "h-3 bg-gray-100 rounded-full overflow-hidden w-full relative. Inner fill animated width. Turns #FFD700 to #EF4444 in last 5 seconds.",
+      "question_card": "Minimalist but punchy card, border-2 border-gray-100 bg-white shadow-sm rounded-3xl p-8 mb-8 text-center",
+      "option_button": "w-full text-left p-5 md:p-6 rounded-2xl border-2 border-gray-200 hover:border-[#6B2C5F] hover:bg-purple-50 transition-all font-semibold text-lg flex flex-row items-center justify-between group",
+      "option_selected": "border-[#6B2C5F] bg-[#6B2C5F]/5 ring-4 ring-[#6B2C5F]/20",
+      "feedback_correct": "border-[#10B981] bg-[#D1FAE5] text-[#065F46] shadow-[0_4px_14px_0_rgb(16,185,129,0.39)]",
+      "feedback_wrong": "border-[#EF4444] bg-[#FEE2E2] text-[#991B1B] shadow-[0_4px_14px_0_rgb(239,68,68,0.39)]",
+      "explanation_box": "mt-4 p-4 rounded-xl text-sm md:text-base font-medium flex items-start gap-3",
+      "next_button": "w-full h-14 bg-[#6B2C5F] text-white text-lg font-bold rounded-xl hover:-translate-y-1 transition-transform mt-8 shadow-lg"
+    },
+    "final_screen": {
+      "score_reveal": "Massive text scale-up animation (text-7xl md:text-8xl font-black text-[#6B2C5F]). Number counting up animation.",
+      "rank_badge": "Glowing neumorphic card, gold/purple gradient border. Shines on load. Uses scale and rotate intro animation.",
+      "pitch_box": "Shadcn Textarea, border-2 border-gray-200 focus:border-[#6B2C5F] rounded-xl p-4 bg-gray-50 focus:bg-white",
+      "leaderboard_row": "flex items-center justify-between p-4 rounded-2xl border border-gray-100 mb-3 bg-white hover:border-[#6B2C5F]/30 transition-colors",
+      "top_3_highlight": "bg-gradient-to-r from-yellow-50 to-transparent border-l-4 border-yellow-400"
+    }
+  },
+  "animations": {
+    "page_transition": "framer-motion fade and slide-up (y: 20 -> 0, duration 0.4s easeOut)",
+    "timer_pulse": "Scale 1.02 and red drop-shadow on pulse during last 5 seconds (infinite ease-in-out)",
+    "option_hover": "scale(1.01) and subtle shadow",
+    "feedback_reveal": "Height auto-animate, opacity 0->1, spring bounce (stiffness 300, damping 20)",
+    "confetti": "Use react-confetti for the final screen score reveal"
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "specific_icons": {
+      "correct": "CheckCircle2 (Emerald)",
+      "wrong": "XCircle (Red)",
+      "timer": "Clock (Gold/Red depending on state)",
+      "points": "Zap (Yellow)",
+      "multi_select": "CheckSquare (Purple)"
+    },
+    "image_urls": [
+      {
+        "category": "win_screen_bg",
+        "url": "https://images.pexels.com/photos/13939418/pexels-photo-13939418.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Festive pink confetti balloons for celebration/win screen background"
+      },
+      {
+        "category": "rank_badge_icon",
+        "url": "https://images.pexels.com/photos/6532364/pexels-photo-6532364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Golden star trophies for rank badge visual"
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "testing_attributes": "All interactive elements MUST use data-testid (e.g., data-testid='start-quiz-button', data-testid='input-fullname', data-testid='select-team', data-testid='option-0', data-testid='next-question-button')",
+    "contrast": "Ensure white text on #6B2C5F passes WCAG AA (it does). Option buttons must clearly show focus states. Color changes must be accompanied by icons (Check/X) for colorblind accessibility."
+  },
+  "instructions_to_main_agent": "Use Vite + React + Tailwind + Framer Motion. Keep the layout mobile-first with maximum width 768px (max-w-screen-md) for the core quiz flow to simulate a handheld game show device, even on desktop. Use Shadcn components for forms but heavily customize them to remove the default corporate 'Vercel' look. Replace hard angles with rounded-2xl or rounded-3xl. Make the buttons chunky with CSS pseudo-element 3D push-down effects."
+}
