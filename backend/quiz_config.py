@@ -204,7 +204,7 @@ QUESTIONS = [
         "type": "poll",
         "points": 0,
         "text": "Which competitor name do you hear most on your sites/calls?",
-        "options": ["ROFF", "MYK", "Laticrete", "Weber", "Ardex", "Endura"],
+        "options": ["ROFF", "MYK Laticrete", "Weber", "Ardex Endura", "Mapie"],
         "correct": None,
         "explanation": "Thanks — this field intel is gold for the team. 🕵️",
     },
