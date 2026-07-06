@@ -143,6 +143,8 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
       setIdx((i) => i + 1);
       return;
     }
+    if (submitting) return;   // prevent double-tap on final "See my score"
+    setSubmitting(true);
     await onFinish({ sessionId, competitor });
   };
 

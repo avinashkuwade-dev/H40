@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "@/App.css";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
@@ -25,6 +25,7 @@ export default function App() {
   const [player, setPlayer] = useState({ name: "", team: "", designation: "", location: "" });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     axios
@@ -39,6 +40,8 @@ export default function App() {
   };
 
   const handleFinish = async ({ sessionId, competitor }) => {
+    if (finishedRef.current) return;   // guard against double submission
+    finishedRef.current = true;
     setLoading(true);
     try {
       const res = await axios.post(`${API}/quiz/finish`, {
@@ -89,6 +92,7 @@ export default function App() {
   const handlePlayAgain = () => {
     setResult(null);
     setPlayer({ name: "", team: "", designation: "", location: "" });
+    finishedRef.current = false;   // allow next player to finish
     setStage(STAGES.START);
   };
 
