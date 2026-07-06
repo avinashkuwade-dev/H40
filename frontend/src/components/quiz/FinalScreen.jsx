@@ -105,34 +105,7 @@ export default function FinalScreen({ player, result, onLeaderboard, onPlayAgain
           </div>
         </motion.div>
 
-        {/* Pitch bonus */}
-        <div className="mt-8">
-          <label className="text-xs font-bold uppercase tracking-[0.2em] text-[#665C66]">
-            Bonus round — your one-line pitch for H40 (optional)
-          </label>
-          <Textarea
-            data-testid="oneliner-input"
-            value={oneliner}
-            onChange={(e) => setOneliner(e.target.value)}
-            maxLength={280}
-            placeholder="e.g. When gravity says 'no', H40 Gel says 'watch this'."
-            className="mt-2 min-h-[90px] rounded-xl border-2 border-gray-200 focus:border-[#6B2C5F] bg-gray-50 focus:bg-white text-base font-semibold"
-          />
-          <div className="flex justify-between items-center mt-2 text-xs text-[#665C66]">
-            <span>{pitchSaved ? "Pitch saved ✓" : "Bonus prize for the best line!"}</span>
-            <div className="flex items-center gap-3">
-              <span>{oneliner.length}/280</span>
-              <button
-                data-testid="save-pitch-button"
-                onClick={savePitch}
-                disabled={saving || !oneliner.trim() || pitchSaved}
-                className="px-3 py-1.5 rounded-lg bg-[#6B2C5F] text-white font-bold text-xs uppercase tracking-wider disabled:opacity-40 hover:bg-[#8A397A] transition-colors"
-              >
-                {saving ? "Saving..." : pitchSaved ? "Saved" : "Save pitch"}
-              </button>
-            </div>
-          </div>
-        </div>
+        {/* Pitch was captured on the quiz screen before submit */}
 
         {/* Actions */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">

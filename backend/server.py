@@ -160,23 +160,6 @@ async def finish_quiz(payload: FinishPayload):
     # Clean up session
     SESSIONS.pop(payload.session_id, None)
 
-    # Mirror to Google Apps Script (fire-and-forget)
-    if SHEETS_WEBHOOK_URL:
-        asyncio.create_task(_mirror_to_sheets({
-            "name": name,
-            "fullName": name,
-            "team": payload.team,
-            "department": payload.team,
-            "designation": doc["designation"],
-            "location": doc["location"],
-            "score": score,
-            "correct": correct_count,
-            "competitor": competitor,
-            "oneliner": doc["oneliner"],
-            "oneLiner": doc["oneliner"],
-            "timestamp": doc["timestamp"],
-        }))
-
     return {
         "result_id": doc["_id"],
         "score": score,
@@ -201,21 +184,6 @@ async def save_pitch(payload: PitchPayload):
     await db.results.update_one(
         {"_id": payload.result_id}, {"$set": {"oneliner": oneliner}}
     )
-    if SHEETS_WEBHOOK_URL:
-        asyncio.create_task(_mirror_to_sheets({
-            "name": result["name"],
-            "fullName": result["name"],
-            "team": result["team"],
-            "department": result["team"],
-            "designation": result.get("designation", ""),
-            "location": result.get("location", ""),
-            "score": result["score"],
-            "correct": result["correct"],
-            "oneliner": oneliner,
-            "oneLiner": oneliner,
-            "timestamp": result["timestamp"],
-            "pitch_update": True,
-        }))
     return {"ok": True}
 
 

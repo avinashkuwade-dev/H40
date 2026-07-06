@@ -29,6 +29,7 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
   const submittedRef = useRef(false);
 
   const [competitor, setCompetitor] = useState("");
+  const [oneliner, setOneliner] = useState("");
   const total = questions.length;
   const q = questions[idx];
   const perQSeconds = q?.timer || DEFAULT_SECONDS;
@@ -143,9 +144,9 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
       setIdx((i) => i + 1);
       return;
     }
-    if (submitting) return;   // prevent double-tap on final "See my score"
+    if (submitting) return;
     setSubmitting(true);
-    await onFinish({ sessionId, competitor });
+    await onFinish({ sessionId, competitor, oneliner });
   };
 
   if (!q || !sessionId) {
@@ -372,6 +373,23 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
                 {feedback.explanation}
               </p>
             </div>
+          </div>
+        )}
+
+        {submittedThisQ && idx === total - 1 && (
+          <div className="mt-5 p-4 rounded-xl border-2 border-[#6B2C5F]/20 bg-[#F5EAF1]">
+            <label className="text-xs font-bold uppercase tracking-[0.2em] text-[#665C66]">
+              Bonus round — your one-line pitch for H40 (optional)
+            </label>
+            <textarea
+              data-testid="oneliner-input"
+              value={oneliner}
+              onChange={(e) => setOneliner(e.target.value)}
+              maxLength={280}
+              placeholder="e.g. When gravity says 'no', H40 Gel says 'watch this'."
+              className="mt-2 w-full min-h-[80px] rounded-xl border-2 border-white focus:border-[#6B2C5F] bg-white text-base font-semibold p-3 outline-none"
+            />
+            <div className="text-xs text-[#665C66] text-right mt-1">{oneliner.length}/280</div>
           </div>
         )}
 

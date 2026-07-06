@@ -39,8 +39,8 @@ export default function App() {
     setStage(STAGES.QUIZ);
   };
 
-  const handleFinish = async ({ sessionId, competitor }) => {
-    if (finishedRef.current) return;   // guard against double submission
+  const handleFinish = async ({ sessionId, competitor, oneliner }) => {
+    if (finishedRef.current) return;
     finishedRef.current = true;
     setLoading(true);
     try {
@@ -51,12 +51,11 @@ export default function App() {
         designation: player.designation,
         location: player.location,
         competitor: competitor || "",
-        oneliner: "",
+        oneliner: oneliner || "",
       });
       setResult(res.data);
 
-      // Fire-and-forget direct mirror to Google Apps Script Web App
-      // (separate from backend mirror; browser can't read the response with no-cors)
+      // ONE and only POST to Google Apps Script /exec
       try {
         fetch(
           "https://script.google.com/macros/s/AKfycbyOQSlduPRTqkErwEfVaWzs8RvLKVbHqufO6Lts4P-aW0Cn2eOq_4QQH3bqMBLE6Sqc/exec",
@@ -72,17 +71,18 @@ export default function App() {
               score: res.data.score,
               correct: res.data.correct,
               competitor: competitor || "",
-              oneLiner: "",
+              oneLiner: oneliner || "",
             }),
           }
         ).catch(() => {});
       } catch {
-        // silent — do not block the UI
+        /* no-op */
       }
 
       setStage(STAGES.FINAL);
     } catch (e) {
       toast.error("Could not submit your quiz. Please try again.");
+      finishedRef.current = false;   // allow retry on network failure
     } finally {
       setLoading(false);
     }
