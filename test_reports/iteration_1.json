@@ -1,0 +1,38 @@
+{
+  "summary": "Initial first-finish testing of The Great H40 Challenge. All backend endpoints and full frontend E2E flow validated against the public URL. Backend: 100% of critical checks pass (server-side grading, answer locking, poll handling, multi-select all-or-nothing, invalid team/session 400s, pitch update, leaderboard sort). Frontend: full start->15 questions->final->pitch->leaderboard flow works with all data-testids in place.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/quiz/questions returns 15 questions, max_score=135, timer_seconds=30, and does NOT expose 'correct' or 'explanation' fields",
+    "Q1 emojis present (😎 👍 🟣 🙈); Q2 last='65 years'; Q8 opt0='10–15 minutes'; Q10 last='GRIHA certification'; Q13 last='No limit'",
+    "POST /api/quiz/start returns session_id",
+    "Q2 answer=2 -> correct=true, points_awarded=10, explanation returned",
+    "Q7 multi [0,1,2] -> correct=true; Q7 [0,1] -> correct=false (all-or-nothing enforced)",
+    "Q1 poll -> correct=null, points_awarded=0",
+    "Answer LOCK verified: Q8 sent 0 (correct), then Q8 sent 1 (wrong) still returned correct=true — locked to first answer",
+    "Full-correct 13-graded run -> /quiz/finish returns score=135, correct=13, result_id",
+    "Invalid team -> 400; unknown session on /answer and /finish -> 400",
+    "POST /quiz/pitch updates oneliner; verified via leaderboard row shows 'Purple sells. 💜'",
+    "Leaderboard sorted by score desc + earliest timestamp tiebreak (Test Player 135 before Tester Legend 135)",
+    "FRONTEND: start-quiz-button disabled initially, enabled after fullname + team-option-sales selected",
+    "FRONTEND: question-counter shows 'Question 1 / 15', question-timer counting down, quiz-progress visible",
+    "FRONTEND: lock-answer-button disabled until option selected; answer-feedback appears; next-question-button advances through all 15 questions",
+    "FRONTEND: final-screen shows final-score (animated), rank-title ('Brochure Bootcamp Recruit' for score 10), rank-emoji",
+    "FRONTEND: oneliner-input + save-pitch-button changes to 'Saved'",
+    "FRONTEND: see-leaderboard-button navigates to leaderboard-screen listing entries (Playwright Legend visible at position #4 with score 10)",
+    "Integration: score 10 on frontend matches server-side grading of picking option-0 across all Qs (only Q8 correct = 10 pts)"
+  ],
+  "failed": [
+    {
+      "area": "frontend/QuizScreen.jsx line ~251",
+      "issue": "React hydration warning: <button> cannot be a descendant of <button>. Radix Checkbox (button role=checkbox) is rendered INSIDE the option button. Console-only warning; does not break UX.",
+      "evidence": "Console error captured during frontend E2E: 'In HTML, <button> cannot be a descendant of <button>. This will cause a hydration error.' Origin: QuizScreen line 238 (option button) wrapping Checkbox at line 251.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "OPTIONAL cleanup: In QuizScreen.jsx, avoid nesting the Radix Checkbox inside the option <button>. Either render the Checkbox as a visual-only div/span with aria attributes, or make the row a <div role=button> instead of a <button>. This silences the hydration warning."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
