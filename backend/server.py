@@ -133,6 +133,13 @@ async def finish_quiz(payload: FinishPayload):
     answers = [{"id": qid, "answer": ans} for qid, ans in session_answers.items()]
     score, correct_count, feedback = grade(answers)
 
+    # Capture Q15 competitor poll answer as text (for a dedicated Sheet column)
+    competitor = ""
+    q15 = QUESTIONS_BY_ID.get(15)
+    q15_ans = session_answers.get(15)
+    if q15 and isinstance(q15_ans, int) and 0 <= q15_ans < len(q15["options"]):
+        competitor = q15["options"][q15_ans]
+
     now = datetime.now(timezone.utc)
     doc = {
         "_id": str(uuid.uuid4()),
@@ -142,6 +149,7 @@ async def finish_quiz(payload: FinishPayload):
         "location": (payload.location or "").strip(),
         "score": score,
         "correct": correct_count,
+        "competitor": competitor,
         "oneliner": (payload.oneliner or "").strip(),
         "timestamp": now.isoformat(),
     }
@@ -161,6 +169,7 @@ async def finish_quiz(payload: FinishPayload):
             "location": doc["location"],
             "score": score,
             "correct": correct_count,
+            "competitor": competitor,
             "oneliner": doc["oneliner"],
             "oneLiner": doc["oneliner"],
             "timestamp": doc["timestamp"],
