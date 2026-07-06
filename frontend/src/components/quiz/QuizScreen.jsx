@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { Progress } from "@/components/ui/progress";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Clock,
   Zap,
@@ -247,8 +246,16 @@ export default function QuizScreen({ questions, player, loading, onFinish }) {
                 ].join(" ")}
               >
                 {q.type === "multi" ? (
-                  <span className="pointer-events-none">
-                    <Checkbox checked={selected} className="w-5 h-5" />
+                  <span
+                    className={[
+                      "w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0",
+                      selected
+                        ? "bg-[#6B2C5F] border-[#6B2C5F] text-white"
+                        : "border-gray-300 bg-white",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  >
+                    {selected && <CheckCircle2 className="w-3.5 h-3.5" />}
                   </span>
                 ) : (
                   <span
