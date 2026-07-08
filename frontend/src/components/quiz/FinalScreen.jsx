@@ -34,25 +34,6 @@ function useCountUp(target, durationMs = 1400) {
 export default function FinalScreen({ player, result, onLeaderboard, onPlayAgain }) {
   const rank = rankFor(result.score);
   const displayScore = useCountUp(result.score, 1500);
-  const [oneliner, setOneliner] = useState("");
-  const [pitchSaved, setPitchSaved] = useState(false);
-  const [saving, setSaving] = useState(false);
-
-  const savePitch = async () => {
-    if (!oneliner.trim() || !result?.result_id) return;
-    setSaving(true);
-    try {
-      await axios.post(`${API}/quiz/pitch`, {
-        result_id: result.result_id,
-        oneliner: oneliner.trim(),
-      });
-      setPitchSaved(true);
-    } catch {
-      // silent — pitch is optional
-    } finally {
-      setSaving(false);
-    }
-  };
 
   return (
     <div data-testid="final-screen" className="w-full">
